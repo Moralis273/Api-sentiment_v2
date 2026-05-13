@@ -1,5 +1,8 @@
 from fastapi import FastAPI
 from app.config import settings
+from app.api.health import router as health_router
+from app.api.prediction import router as prediction_router
+
 
 app=FastAPI(
     title=settings.PROJECT_NAME,
@@ -11,14 +14,5 @@ app=FastAPI(
 def root():
     return {"message": "API is running"}
 
-@app.get("/health")
-def health_check():
-    return {"status":"ok"}
-
-@app.get("/info")
-def info():
-    return {"PROJECT_NAME":settings.PROJECT_NAME,
-            "API_VERSION":settings.API_VERSION,
-            "ENVIRONMENT":settings.ENVIRONMENT
-            }
-#uvicorn app.main:app --reload
+app.include_router(health_router)
+app.include_router(prediction_router)
