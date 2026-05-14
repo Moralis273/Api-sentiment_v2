@@ -15,5 +15,21 @@ services:
       interval: 10s
       timeout: 5s
       retries: 5
+  api:
+    build: .
+    container_name: ml-text-analysis
+    environment:
+      PROJECT_NAME: "ML Text API v2"
+      API_VERSION: "0.1.0"
+      ENVIRONMENT: "docker"
+      MODEL_NAME: "seara/rubert-tiny2-russian-sentiment"
+      MODEL_VERSION: "v1"
+      NEUTRAL_THRESHOLD: "0.55"
+      DATABASE_URL: "postgresql://postgres:postgres@postgres:5432/ml_api_db"
+    ports:
+      - "8000:8000"
+    depends_on:
+      postgres:
+        condition: service_healthy
 volumes:
   postgres_data:
