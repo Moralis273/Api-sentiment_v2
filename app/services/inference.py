@@ -42,4 +42,5 @@ class InferenceService:
                 "text":text,
                 "label":label,
                 "score":score,
-                "processing_time":round(processing_time,2)}
+                "processing_time":round(processing_time,2),
+                "model_name":self.model_name,}

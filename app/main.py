@@ -16,3 +16,6 @@ def root():
 
 app.include_router(health_router)
 app.include_router(prediction_router)
+
+
+#uvicorn app.main:app --reload
