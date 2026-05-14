@@ -43,4 +43,5 @@ class InferenceService:
                 "label":label,
                 "score":score,
                 "processing_time":round(processing_time,2),
-                "model_name":self.model_name,}
+                "model_name":self.model_name,
+                "model_version": settings.MODEL_VERSION,}

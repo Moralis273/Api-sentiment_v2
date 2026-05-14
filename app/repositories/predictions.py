@@ -13,6 +13,7 @@ def create_prediction(
         score=prediction_data["score"],
         processing_time=prediction_data["processing_time"],
         model_name=prediction_data["model_name"],
+        model_version=prediction_data["model_version"]
     )
     db.add(prediction)
     db.commit()

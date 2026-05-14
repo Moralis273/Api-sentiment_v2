@@ -6,6 +6,7 @@ class Settings(BaseSettings):
     ENVIRONMENT: str
     
     MODEL_NAME: str
+    MODEL_VERSION: str = "v1"
     NEUTRAL_THRESHOLD: float = 0.55
     
     DATABASE_URL: str

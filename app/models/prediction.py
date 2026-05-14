@@ -17,5 +17,6 @@ class Prediction(Base):
     score=Column(Float,nullable=False)
     processing_time=Column(Float,nullable=False)
     model_name=Column(String,nullable=False)
+    model_version=Column(String, nullable=False, server_default="v1")
     created_at=Column(DateTime,server_default=func.now())
     
